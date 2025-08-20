@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Our Date ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: #ffe6ec;
+      color: #333;
+    }
+    h1 {
+      margin-bottom: 40px;
+    }
+    .option-btn {
+      background: #ff4b6e;
+      border: none;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1.2rem;
+      border-radius: 25px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    .option-btn:hover {
+      background: #ff2d55;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>When should we meet? 💕</h1>
+  <button class="option-btn" onclick="selectDate('friday')">Friday 22nd @ 10PM</button>
+  <button class="option-btn" onclick="selectDate('saturday')">Saturday 23rd @ 10PM</button>
+
+  <script>
+    function selectDate(choice) {
+      localStorage.setItem("selectedDate", choice);
+      window.location.href = "countdown.html";
+    }
+  </script>
+</body>
+</html>
