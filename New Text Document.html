@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cottage Dreams</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f8f4f0 0%, #e8f5e8 50%, #f0e8f0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background Elements */
+        .butterfly, .bee {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .butterfly {
+            font-size: 24px;
+            animation: fly 15s infinite linear;
+        }
+        
+        .bee {
+            font-size: 20px;
+            animation: buzz 12s infinite linear;
+        }
+        
+        @keyframes fly {
+            0% { transform: translateX(-100px) translateY(50vh) rotate(0deg); }
+            25% { transform: translateX(25vw) translateY(20vh) rotate(10deg); }
+            50% { transform: translateX(50vw) translateY(70vh) rotate(-5deg); }
+            75% { transform: translateX(75vw) translateY(30vh) rotate(15deg); }
+            100% { transform: translateX(calc(100vw + 100px)) translateY(60vh) rotate(0deg); }
+        }
+        
+        @keyframes buzz {
+            0% { transform: translateX(calc(100vw + 100px)) translateY(40vh) rotate(0deg); }
+            25% { transform: translateX(75vw) translateY(60vh) rotate(-10deg); }
+            50% { transform: translateX(50vw) translateY(20vh) rotate(5deg); }
+            75% { transform: translateX(25vw) translateY(80vh) rotate(-15deg); }
+            100% { transform: translateX(-100px) translateY(50vh) rotate(0deg); }
+        }
+        
+        /* Floral Borders */
+        .floral-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .top-border {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to bottom, rgba(144, 238, 144, 0.3), transparent);
+            border-bottom: 3px solid #90EE90;
+        }
+        
+        .bottom-border {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(to top, rgba(255, 182, 193, 0.3), transparent);
+            border-top: 3px solid #FFB6C1;
+        }
+        
+        .vine {
+            position: absolute;
+            font-size: 30px;
+            color: #90EE90;
+            animation: sway 4s ease-in-out infinite;
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 25px;
+            animation: bloom 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        @keyframes bloom {
+            0% { transform: scale(0.9); }
+            100% { transform: scale(1.1); }
+        }
+        
+        /* Happy Celebration Animations */
+        .celebration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .heart {
+            font-size: 30px;
+            animation: floatUp 3s ease-out forwards;
+        }
+        
+        .sparkle {
+            font-size: 25px;
+            animation: sparkleFloat 2.5s ease-out forwards;
+        }
+        
+        .star {
+            font-size: 28px;
+            animation: starBurst 2s ease-out forwards;
+        }
+        
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-100px) scale(1.2) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translateY(-200px) scale(0.8) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes sparkleFloat {
+            0% { 
+                transform: translateY(0) translateX(0) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-80px) translateX(40px) scale(1.5) rotate(180deg);
+                opacity: 0.9;
+            }
+            100% { 
+                transform: translateY(-160px) translateX(-20px) scale(0.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes starBurst {
+            0% { 
+                transform: scale(0.2) rotate(0deg);
+                opacity: 1;
+            }
+            30% {
+                transform: scale(1.8) rotate(120deg);
+                opacity: 0.9;
+            }
+            100% { 
+                transform: scale(0.4) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .bounce-celebration {
+            animation: bounceJoy 0.8s ease-out;
+        }
+        
+        @keyframes bounceJoy {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            50% { transform: scale(1.2) rotate(-3deg); }
+            75% { transform: scale(1.05) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 1s ease-in-out;
+        }
+        
+        @keyframes pulseGlow {
+            0% { 
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 10px 30px rgba(255, 182, 193, 0.6), 0 0 20px rgba(144, 238, 144, 0.4);
+                transform: scale(1.05);
+            }
+            100% { 
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                transform: scale(1);
+            }
+        }
+        
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+        }
+        
+        .page {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #8B4B8C;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #6B8E6B;
+            margin-bottom: 2rem;
+        }
+        
+        /* Envelope Animation */
+        .envelope-container {
+            position: relative;
+            margin: 3rem auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .envelope-container:hover {
+            transform: scale(1.05);
+        }
+        
+        .envelope {
+            width: 200px;
+            height: 140px;
+            background: #FFB6C1;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.5s ease;
+        }
+        
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 70px solid #FF91A4;
+            border-radius: 10px 10px 0 0;
+            transform-origin: top center;
+            transition: transform 0.8s ease;
+        }
+        
+        .envelope.opened::before {
+            transform: rotateX(180deg);
+        }
+        
+        .card {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: #FFF8DC;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: translateY(100px) scale(0);
+            transition: all 0.8s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            padding: 20px;
+        }
+        
+        .card.show {
+            transform: translateY(0) scale(1);
+        }
+        
+        .card p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #8B4B8C;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-yes {
+            background: #90EE90;
+            color: #2F4F2F;
+        }
+        
+        .btn-yes:hover {
+            background: #7FDD7F;
+            transform: translateY(-2px);
+        }
+        
+        .btn-no {
+            background: #FFB6C1;
+            color: #8B4B8C;
+        }
+        
+        .btn-no:hover {
+            background: #FF91A4;
+            transform: translateY(-2px);
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: #FFF8DC;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalPop 0.5s ease;
+        }
+        
+        @keyframes modalPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #8B4B8C;
+            margin-bottom: 1rem;
+        }
+        
+        .close-modal {
+            margin-top: 1rem;
+            padding: 8px 16px;
+            background: #FFB6C1;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        /* Date Page */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .movie-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .movie-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #8B4B8C;
+            margin-bottom: 1rem;
+        }
+        
+        .movie-card p {
+            color: #6B8E6B;
+            line-height: 1.6;
+        }
+        
+        /* Summary Page */
+        .summary-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .summary-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 3px solid #FFB6C1;
+            transition: all 0.3s ease;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(255, 182, 193, 0.3);
+        }
+        
+        .summary-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #8B4B8C;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-card p {
+            font-size: 1.1rem;
+            color: #6B8E6B;
+            font-weight: 500;
+        }
+        
+        .love-message {
+            background: rgba(255, 248, 220, 0.8);
+            padding: 2.5rem;
+            border-radius: 25px;
+            border: 3px solid #90EE90;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .final-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Picture Frame Styling */
+        .picture-frame {
+            width: 180px;
+            height: 180px;
+            margin: 1rem auto;
+            border-radius: 50%;
+            border: 4px solid #FFB6C1;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, #FFB6C1, #90EE90);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .picture-placeholder {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .envelope { width: 160px; height: 112px; }
+            .movie-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated creatures -->
+    <div class="butterfly">🦋</div>
+    <div class="butterfly" style="animation-delay: -5s;">🦋</div>
+    <div class="butterfly" style="animation-delay: -10s;">🦋</div>
+    <div class="bee">🐝</div>
+    <div class="bee" style="animation-delay: -6s;">🐝</div>
+    
+    <!-- Floral borders -->
+    <div class="floral-border top-border">
+        <div class="vine" style="left: 5%; top: 10px;">🌿</div>
+        <div class="flower" style="left: 15%; top: 15px;">🌸</div>
+        <div class="vine" style="left: 25%; top: 5px;">🌿</div>
+        <div class="flower" style="left: 35%; top: 20px;">🌺</div>
+        <div class="vine" style="left: 45%; top: 10px;">🌿</div>
+        <div class="flower" style="left: 55%; top: 15px;">🌼</div>
+        <div class="vine" style="left: 65%; top: 5px;">🌿</div>
+        <div class="flower" style="left: 75%; top: 20px;">🌷</div>
+        <div class="vine" style="left: 85%; top: 10px;">🌿</div>
+        <div class="flower" style="left: 95%; top: 15px;">🌹</div>
+    </div>
+    
+    <div class="floral-border bottom-border">
+        <div class="vine" style="left: 10%; bottom: 10px;">🌿</div>
+        <div class="flower" style="left: 20%; bottom: 15px;">🌸</div>
+        <div class="vine" style="left: 30%; bottom: 5px;">🌿</div>
+        <div class="flower" style="left: 40%; bottom: 20px;">🌺</div>
+        <div class="vine" style="left: 50%; bottom: 10px;">🌿</div>
+        <div class="flower" style="left: 60%; bottom: 15px;">🌼</div>
+        <div class="vine" style="left: 70%; bottom: 5px;">🌿</div>
+        <div class="flower" style="left: 80%; bottom: 20px;">🌷</div>
+        <div class="vine" style="left: 90%; bottom: 10px;">🌿</div>
+    </div>
+    
+    <div class="container">
+        <!-- Homepage -->
+        <div class="page active" id="homepage">
+            <h1>Hey Pookie! Welcome to Our Cottage 🏡</h1>
+            <p style="font-size: 1.2rem; color: #6B8E6B; margin-bottom: 2rem;">A magical place where dreams bloom like wildflowers</p>
+            
+            <div class="envelope-container" onclick="openEnvelope()" style="display: flex; justify-content: center;">
+                <div class="envelope" id="envelope">
+                    <div class="card" id="card">
+                        <p>Will you go on a virtual date with me? 💕</p>
+                        <div class="button-group">
+                            <button class="btn btn-yes" onclick="showDatePage(event)">Yes! 💖</button>
+                            <button class="btn btn-no" onclick="showNoModal(event)">No 💔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Date Selection Page -->
+        <div class="page" id="dateselection">
+            <h2>When shall we meet? 📅</h2>
+            <p style="font-size: 1.1rem; color: #6B8E6B; margin-bottom: 3rem;">Choose your perfect evening!</p>
+            
+            <div style="display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;">
+                <div class="envelope-container" onclick="openDateEnvelope('date1')">
+                    <div class="envelope date-envelope" id="dateEnvelope1">
+                        <div class="card date-card" id="dateCard1">
+                            <p style="font-size: 1.2rem;">Friday 22nd August</p>
+                            <p style="font-size: 1.4rem; color: #8B4B8C; margin: 0.5rem 0;">10 PM 🌙</p>
+                            <button class="btn btn-yes" onclick="selectDate(event, 'Friday 22nd August, 10 PM')">Perfect! ✨</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="envelope-container" onclick="openDateEnvelope('date2')">
+                    <div class="envelope date-envelope" id="dateEnvelope2">
+                        <div class="card date-card" id="dateCard2">
+                            <p style="font-size: 1.2rem;">Saturday 23rd August</p>
+                            <p style="font-size: 1.4rem; color: #8B4B8C; margin: 0.5rem 0;">10 PM 🌟</p>
+                            <button class="btn btn-yes" onclick="selectDate(event, 'Saturday 23rd August, 10 PM')">Perfect! ✨</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn" style="background: #FFB6C1; color: #8B4B8C; margin-top: 3rem;" onclick="goHome()">
+                Back to Garden 🌺
+            </button>
+        </div>
+
+        <!-- Ice Cream Selection Page -->
+        <div class="page" id="icecreampage">
+            <h2>What's your favorite flavor? 🍦</h2>
+            <p style="font-size: 1.1rem; color: #6B8E6B; margin-bottom: 1rem;">Our date: <span id="selectedDateIceCream" style="color: #8B4B8C; font-weight: bold;"></span></p>
+            <p style="font-size: 1.2rem; color: #8B4B8C; margin-bottom: 1rem; font-weight: bold;">I know it's strawberry 😏</p>
+            <p style="font-size: 1.1rem; color: #6B8E6B; margin-bottom: 2rem;">Pick your perfect ice cream flavor!</p>
+            
+            <div class="movie-grid">
+                <div class="movie-card" onclick="selectIceCream('Vanilla Bean')">
+                    <h3>Vanilla Bean 🤍</h3>
+                    <p>Classic and sweet, just like our perfect virtual evening together!</p>
+                </div>
+                
+                <div class="movie-card" onclick="selectIceCream('Strawberry')">
+                    <h3>Strawberry 🍓</h3>
+                    <p>Pink and romantic, perfect for our virtual date night!</p>
+                </div>
+                
+                <div class="movie-card" onclick="selectIceCream('Chocolate')">
+                    <h3>Chocolate 🍫</h3>
+                    <p>Rich and indulgent, perfect for sharing sweet virtual moments!</p>
+                </div>
+            </div>
+            
+            <button class="btn" style="background: #FFB6C1; color: #8B4B8C; margin-top: 2rem;" onclick="goHome()">
+                Back to Garden 🌺
+            </button>
+        </div>
+
+        <!-- Movie Selection Page -->
+        <div class="page" id="moviepage">
+            <h2>Movie Night! 🎬</h2>
+            <p style="font-size: 1.1rem; color: #6B8E6B; margin-bottom: 1rem;">Our date: <span id="selectedDateMovie" style="color: #8B4B8C; font-weight: bold;"></span></p>
+            <p style="font-size: 1.1rem; color: #6B8E6B; margin-bottom: 1rem;">Ice cream: <span id="selectedIceCream" style="color: #8B4B8C; font-weight: bold;"></span></p>
+            <p style="font-size: 1.1rem; color: #6B8E6B; margin-bottom: 2rem;">Pick a horror movie to watch together!</p>
+            
+            <div class="movie-grid">
+                <div class="movie-card" onclick="selectMovie('The Conjuring')">
+                    <h3>The Conjuring 👻</h3>
+                    <p>A classic supernatural horror that we can watch together virtually - perfect for synchronized screaming!</p>
+                </div>
+                
+                <div class="movie-card" onclick="selectMovie('Hereditary')">
+                    <h3>Hereditary 🕯️</h3>
+                    <p>A psychological thriller that's perfect for virtual movie nights with lots of texting during scary parts!</p>
+                </div>
+                
+                <div class="movie-card" onclick="selectMovie('A Quiet Place')">
+                    <h3>A Quiet Place 🤫</h3>
+                    <p>We can text sweet messages while the creatures hunt by sound - perfect for a virtual date!</p>
+                </div>
+                
+                <div class="movie-card" onclick="selectMovie('Midsommar')">
+                    <h3>Midsommar 🌻</h3>
+                    <p>A beautiful yet terrifying tale - perfect for our virtual cottage aesthetic!</p>
+                </div>
+            </div>
+            
+            <button class="btn" style="background: #FFB6C1; color: #8B4B8C; margin-top: 2rem;" onclick="goHome()">
+                Back to Garden 🌺
+            </button>
+        </div>
+
+        <!-- Summary Page -->
+        <div class="page" id="summarypage">
+            <h2>Our Perfect Virtual Date! 💕</h2>
+            <p style="font-size: 1.2rem; color: #6B8E6B; margin-bottom: 3rem;">Here's what pookie chose for our magical evening...</p>
+            
+            <div class="summary-container">
+                <div class="summary-card">
+                    <div class="summary-icon">📅</div>
+                    <h3>When</h3>
+                    <p id="summaryDate"></p>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon">🍦</div>
+                    <h3>Sweet Treat</h3>
+                    <p id="summaryIceCream"></p>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-icon">🎬</div>
+                    <h3>Movie</h3>
+                    <p id="summaryMovie"></p>
+                </div>
+            </div>
+            
+            <div class="love-message">
+                <h3 style="font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #8B4B8C; margin-bottom: 1rem;">
+                    Can't wait for our cozy cottage date! 🏡
+                </h3>
+                <p style="font-size: 1.1rem; color: #6B8E6B; line-height: 1.6; margin-bottom: 2rem;">
+                    We'll snuggle up virtually with our ice cream, watch scary movies, and create the sweetest memories together.
+                </p>
+                
+                <div class="final-buttons">
+                    <button class="btn btn-yes" onclick="showFinalMessage()" style="font-size: 1.1rem; padding: 12px 24px;">
+                        I'm so excited! 🥰
+                    </button>
+                    <button class="btn" style="background: #FFB6C1; color: #8B4B8C; margin-left: 1rem;" onclick="goHome()">
+                        Back to Garden 🌺
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- No Modal -->
+    <div class="modal" id="noModal">
+        <div class="modal-content">
+            <h3>No way! 😢</h3>
+            <p style="color: #8B4B8C;">Maybe another time in our cottage dreams...</p>
+            <button class="close-modal" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    
+    <!-- Date Confirmation Modal -->
+    <div class="modal" id="dateConfirmModal">
+        <div class="modal-content">
+            <h3>Confirm Your Date! 💕</h3>
+            <p id="dateConfirmText" style="color: #8B4B8C; font-size: 1.2rem; margin: 1rem 0;"></p>
+            <p style="color: #6B8E6B; margin-bottom: 2rem;">Is this perfect for you?</p>
+            <div class="button-group">
+                <button class="btn btn-yes" onclick="confirmDate()">Yes! Perfect! ✨</button>
+                <button class="btn btn-no" onclick="closeModal()">Let me choose again 🤔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movie Selection Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <h3>Perfect Choice! 🎉</h3>
+            <p id="movieText" style="color: #8B4B8C;"></p>
+            <p style="color: #6B8E6B; margin-top: 1rem;">Can't wait for our cozy virtual movie night! 💕</p>
+            <button class="close-modal" onclick="closeModal()">Sweet! 🍦</button>
+        </div>
+    </div>
+    
+    <!-- Final Message Modal -->
+    <div class="modal" id="finalModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <h3>You're the sweetest! 🥰</h3>
+            <div class="picture-frame">
+                <div class="picture-placeholder">💕</div>
+            </div>
+            <p style="color: #8B4B8C; font-size: 1.3rem; margin: 1.5rem 0; line-height: 1.6; font-family: 'Dancing Script', cursive; font-weight: 600;">
+                its a date baby😘
+            </p>
+            <div style="font-size: 2rem; margin: 1rem 0;">🏡💖🍦🎬✨</div>
+            <button class="close-modal" onclick="closeModal()">yurrrrhd</button>
+        </div>
+    </div>
+    
+    <script>
+        let envelopeOpened = false;
+        
+        function openEnvelope() {
+            if (!envelopeOpened) {
+                const envelope = document.getElementById('envelope');
+                const card = document.getElementById('card');
+                
+                envelope.classList.add('opened');
+                setTimeout(() => {
+                    card.classList.add('show');
+                }, 400);
+                
+                envelopeOpened = true;
+            }
+        }
+        
+        function showDatePage(event) {
+            event.stopPropagation();
+            createCelebration(event.target);
+            document.getElementById('homepage').classList.remove('active');
+            document.getElementById('dateselection').classList.add('active');
+        }
+        
+        function showNoModal(event) {
+            event.stopPropagation();
+            document.getElementById('noModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('noModal').style.display = 'none';
+            document.getElementById('movieModal').style.display = 'none';
+            document.getElementById('dateConfirmModal').style.display = 'none';
+            document.getElementById('finalModal').style.display = 'none';
+            
+            // If closing movie modal, go to summary page
+            if (document.getElementById('movieModal').style.display === 'none' && selectedMovie) {
+                setTimeout(() => {
+                    showSummaryPage();
+                }, 300);
+            }
+        }
+        
+        function showSummaryPage() {
+            // Update summary content
+            document.getElementById('summaryDate').textContent = selectedDateTime;
+            document.getElementById('summaryIceCream').textContent = document.getElementById('selectedIceCream').textContent;
+            document.getElementById('summaryMovie').textContent = selectedMovie;
+            
+            // Switch to summary page
+            document.getElementById('moviepage').classList.remove('active');
+            document.getElementById('summarypage').classList.add('active');
+        }
+        
+        function showFinalMessage() {
+            createCelebration(event.target);
+            setTimeout(() => {
+                document.getElementById('finalModal').style.display = 'flex';
+            }, 500);
+        }
+        
+        let selectedMovie = '';
+        
+        function selectMovie(movieName) {
+            // Find the clicked movie card and celebrate
+            const movieCards = document.querySelectorAll('#moviepage .movie-card');
+            movieCards.forEach(card => {
+                if (card.querySelector('h3').textContent.includes(movieName.split(' ')[0])) {
+                    createCelebration(card);
+                    card.classList.add('pulse-glow');
+                }
+            });
+            
+            selectedMovie = movieName;
+            const movieText = document.getElementById('movieText');
+            movieText.textContent = `${movieName} it is! I'll bring the popcorn and you bring the cuddles! 🍿`;
+            
+            setTimeout(() => {
+                document.getElementById('movieModal').style.display = 'flex';
+            }, 500);
+        }
+        
+        function openDateEnvelope(envelopeId) {
+            const envelope = document.getElementById(`dateEnvelope${envelopeId === 'date1' ? '1' : '2'}`);
+            const card = document.getElementById(`dateCard${envelopeId === 'date1' ? '1' : '2'}`);
+            
+            if (!envelope.classList.contains('opened')) {
+                envelope.classList.add('opened');
+                setTimeout(() => {
+                    card.classList.add('show');
+                }, 400);
+            }
+        }
+        
+        let selectedDateTime = '';
+        
+        function selectDate(event, dateTime) {
+            event.stopPropagation();
+            createCelebration(event.target);
+            selectedDateTime = dateTime;
+            document.getElementById('dateConfirmText').textContent = dateTime;
+            setTimeout(() => {
+                document.getElementById('dateConfirmModal').style.display = 'flex';
+            }, 500);
+        }
+        
+        function confirmDate() {
+            document.getElementById('selectedDateIceCream').textContent = selectedDateTime;
+            document.getElementById('selectedDateMovie').textContent = selectedDateTime;
+            document.getElementById('dateConfirmModal').style.display = 'none';
+            document.getElementById('dateselection').classList.remove('active');
+            document.getElementById('icecreampage').classList.add('active');
+        }
+        
+        function selectIceCream(flavor) {
+            // Find the clicked ice cream card and celebrate
+            const iceCreamCards = document.querySelectorAll('#icecreampage .movie-card');
+            iceCreamCards.forEach(card => {
+                if (card.querySelector('h3').textContent.includes(flavor.split(' ')[0])) {
+                    createCelebration(card);
+                    card.classList.add('pulse-glow');
+                }
+            });
+            
+            document.getElementById('selectedIceCream').textContent = flavor;
+            
+            setTimeout(() => {
+                document.getElementById('icecreampage').classList.remove('active');
+                document.getElementById('moviepage').classList.add('active');
+            }, 800);
+        }
+        
+        function goHome() {
+            document.getElementById('moviepage').classList.remove('active');
+            document.getElementById('icecreampage').classList.remove('active');
+            document.getElementById('dateselection').classList.remove('active');
+            document.getElementById('summarypage').classList.remove('active');
+            document.getElementById('homepage').classList.add('active');
+        }
+        
+        // Happy memes that appear after selections
+        const happyMemes = [
+            '😍', '🥰', '😘', '🤗', '😊', '😄', '🤩', '😻', 
+            '💕', '💖', '💗', '💘', '💝', '💞', '💟', '❤️',
+            '🌟', '✨', '⭐', '🎉', '🎊', '🥳', '🎈', '🌈',
+            '🦋', '🌸', '🌺', '🌼', '🌷', '🌹', '💐', '🌻'
+        ];
+
+        const horrorMemes = [
+            '👻', '🎃', '🕷️', '🦇', '💀', '🧛‍♀️', '🧟‍♀️', '🔮',
+            '🕯️', '⚰️', '🌙', '🖤', '🥀', '🦴', '👁️', '🗝️'
+        ];
+
+        // Celebration function with happy memes
+        function createCelebration(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            // Add bounce to the clicked element
+            element.classList.add('bounce-celebration');
+            setTimeout(() => {
+                element.classList.remove('bounce-celebration');
+            }, 800);
+            
+            // Check if we're on the movie page for horror effects
+            const isMoviePage = document.getElementById('moviepage').classList.contains('active');
+            const celebrations = isMoviePage ? horrorMemes : happyMemes;
+            
+            // Create more memes for extra happiness!
+            for (let i = 0; i < 8; i++) {
+                const celebration = document.createElement('div');
+                celebration.className = 'celebration';
+                celebration.textContent = celebrations[Math.floor(Math.random() * celebrations.length)];
+                
+                // Random position around the clicked element
+                const offsetX = (Math.random() - 0.5) * 200;
+                const offsetY = (Math.random() - 0.5) * 120;
+                
+                celebration.style.left = (centerX + offsetX) + 'px';
+                celebration.style.top = (centerY + offsetY) + 'px';
+                
+                // Add appropriate animation class based on emoji type
+                if (['💖', '💕', '💗', '💘', '💝', '💞', '💟', '❤️'].includes(celebration.textContent)) {
+                    celebration.classList.add('heart');
+                } else if (['✨', '⭐', '🌟'].includes(celebration.textContent)) {
+                    celebration.classList.add('sparkle');
+                } else {
+                    celebration.classList.add('star');
+                }
+                
+                document.body.appendChild(celebration);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    if (celebration.parentNode) {
+                        celebration.parentNode.removeChild(celebration);
+                    }
+                }, 3000);
+            }
+            
+            // Add a special big meme in the center
+            setTimeout(() => {
+                const bigMeme = document.createElement('div');
+                bigMeme.className = 'celebration';
+                bigMeme.style.fontSize = '60px';
+                bigMeme.style.left = centerX + 'px';
+                bigMeme.style.top = (centerY - 50) + 'px';
+                
+                if (isMoviePage) {
+                    bigMeme.textContent = '🎬👻';
+                } else {
+                    const bigHappyMemes = ['🥰', '😍', '🤩', '💖', '🎉', '🌟'];
+                    bigMeme.textContent = bigHappyMemes[Math.floor(Math.random() * bigHappyMemes.length)];
+                }
+                
+                bigMeme.classList.add('star');
+                document.body.appendChild(bigMeme);
+                
+                setTimeout(() => {
+                    if (bigMeme.parentNode) {
+                        bigMeme.parentNode.removeChild(bigMeme);
+                    }
+                }, 2000);
+            }, 300);
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const noModal = document.getElementById('noModal');
+            const movieModal = document.getElementById('movieModal');
+            const dateConfirmModal = document.getElementById('dateConfirmModal');
+            const finalModal = document.getElementById('finalModal');
+            
+            if (event.target === noModal) {
+                noModal.style.display = 'none';
+            }
+            if (event.target === movieModal) {
+                movieModal.style.display = 'none';
+                if (selectedMovie) {
+                    setTimeout(() => {
+                        showSummaryPage();
+                    }, 300);
+                }
+            }
+            if (event.target === dateConfirmModal) {
+                dateConfirmModal.style.display = 'none';
+            }
+            if (event.target === finalModal) {
+                finalModal.style.display = 'none';
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9721c15551857713',t:'MTc1NTY5MTQ4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
